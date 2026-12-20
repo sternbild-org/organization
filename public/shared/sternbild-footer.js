@@ -2,7 +2,7 @@
  * <sternbild-footer>: the shared footer of a Sternbild product site or docs site. The organization site serves this one
  * file, so a change here updates every site that embeds it.
  *
- *   <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-footer.js"></script>
+ *   <script src="https://sternbild-org.github.io/organization/shared/sternbild-footer.js"></script>
  *   <sternbild-footer data-product="caliper" data-home="./"
  *       data-license="Apache 2.0"
  *       data-license-href="https://github.com/AhmedKhan-GH/caliper/blob/main/LICENSE">
@@ -21,7 +21,7 @@
  * Light-DOM children stay hidden once the shadow root attaches and serve as the fallback when JavaScript does not run.
  */
 (function () {
-  var ORG = "https://ahmedkhan-gh.github.io/organization";
+  var ORG = "https://sternbild-org.github.io/organization";
   var PLEX = "Sternbild Footer Plex";
   var DISPLAY = "Sternbild Footer Display";
   var FIRST_YEAR = 2026;

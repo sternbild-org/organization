@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="{{ 'assets/sternbild.css' | url }}">
   {#- The hosted copy of the same stylesheet loads after the packaged one, so style changes reach every docs site
       without a theme release. The packaged copy keeps the docs styled if the organization site cannot be reached. -#}
-  <link rel="stylesheet" href="https://ahmedkhan-gh.github.io/organization/shared/sternbild-docs.css">
+  <link rel="stylesheet" href="https://sternbild-org.github.io/organization/shared/sternbild-docs.css">
   {% if config.extra.sternbild and config.extra.sternbild.accent %}
     <style>:root { --sb-accent: {{ config.extra.sternbild.accent }}; --sb-accent-hover: {{ config.extra.sternbild.accent_hover }}; }</style>
   {% endif %}
@@ -20,8 +20,8 @@
 {#- The shared Sternbild header bar sits above Material's header. The organization site serves the script, so a change
     there updates every Sternbild site. The link inside the tag is the fallback for a page without JavaScript. -#}
 {% block header %}
-  <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js"></script>
-  <sternbild-bar variant="product"{% if config.extra.sternbild and config.extra.sternbild.audience == "internal" %} audience="internal"{% endif %}><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
+  <script src="https://sternbild-org.github.io/organization/shared/sternbild-bar.js"></script>
+  <sternbild-bar variant="product"{% if config.extra.sternbild and config.extra.sternbild.audience == "internal" %} audience="internal"{% endif %}><a href="https://sternbild-org.github.io/organization/">Sternbild</a></sternbild-bar>
   {{ super() }}
 {% endblock %}
 

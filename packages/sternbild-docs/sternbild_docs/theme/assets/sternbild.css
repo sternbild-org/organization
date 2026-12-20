@@ -1,15 +1,15 @@
-/* Served from the organization site at https://ahmedkhan-gh.github.io/organization/shared/sternbild-docs.css, so a
+/* Served from the organization site at https://sternbild-org.github.io/organization/shared/sternbild-docs.css, so a
    change here reaches every Sternbild docs site without a theme release. Font URLs are absolute for the same reason. */
 /* Sternbild documentation theme: shared palette, three typefaces, hairline rules, and small radii.
    Sternbild Display applies only to the site wordmark; headings and body text use IBM Plex Sans Condensed. */
-@font-face { font-family: "Sternbild Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Atlas Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/AtlasDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Alidade Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/AlidadeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Astrolabe Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/AstrolabeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Compass Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/CompassDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Caliper Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Plex Condensed"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Source Code Pro"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Sternbild Display"; src: url("https://sternbild-org.github.io/organization/assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Atlas Display"; src: url("https://sternbild-org.github.io/organization/assets/fonts/AtlasDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alidade Display"; src: url("https://sternbild-org.github.io/organization/assets/fonts/AlidadeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Astrolabe Display"; src: url("https://sternbild-org.github.io/organization/assets/fonts/AstrolabeDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Compass Display"; src: url("https://sternbild-org.github.io/organization/assets/fonts/CompassDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Caliper Display"; src: url("https://sternbild-org.github.io/organization/assets/fonts/CaliperDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Plex Condensed"; src: url("https://sternbild-org.github.io/organization/assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Source Code Pro"; src: url("https://sternbild-org.github.io/organization/assets/fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
 
 :root {
   --deep: #12110f;

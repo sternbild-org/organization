@@ -2,9 +2,9 @@
  * <sternbild-product-header>: the header of a Sternbild product site, in the format of the Caliper landing page. The
  * organization site serves this one file, so a change here updates every product site.
  *
- *   <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-product-header.js"></script>
+ *   <script src="https://sternbild-org.github.io/organization/shared/sternbild-product-header.js"></script>
  *   <sternbild-product-header name="Caliper" font="caliper" home="./"
- *       icon="https://ahmedkhan-gh.github.io/organization/assets/caliper-icon-minerals-web.svg">
+ *       icon="https://sternbild-org.github.io/organization/assets/caliper-icon-minerals-web.svg">
  *     <nav-group label="Interfaces" columns="2">
  *       <a href="interfaces/#app" data-summary="Desktop app for live runs">Caliper App</a>
  *       <a href="interfaces/#cpp" data-summary="C++ and C views and streams" data-status="In progress">Caliper C++</a>
@@ -42,7 +42,7 @@
  * menu; sites without navigation keep the brand and action buttons in one row. Menus open only on click or keyboard.
  */
 (function () {
-  var ORG = "https://ahmedkhan-gh.github.io/organization";
+  var ORG = "https://sternbild-org.github.io/organization";
   var PLEX = "Sternbild Header Plex";
   var DISPLAY = "Sternbild Header Display";
   var PRODUCT_FONTS = {

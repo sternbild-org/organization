@@ -2,8 +2,8 @@
  * <sternbild-bar>: the Sternbild header bar. The organization site serves this one file, so a change here updates
  * every Sternbild site.
  *
- *   <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js"></script>
- *   <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
+ *   <script src="https://sternbild-org.github.io/organization/shared/sternbild-bar.js"></script>
+ *   <sternbild-bar variant="product"><a href="https://sternbild-org.github.io/organization/">Sternbild</a></sternbild-bar>
  *
  * The bar has two variants:
  *   main     The organization site's header: 64 px tall, with the 29 px lockup 48 px from the left edge and the right side inset 48 px too, with Apps, Research, Careers, Assets, Newsletter, Sign In, Subscribe and Join Org.
@@ -25,7 +25,7 @@
  *                        in place of Subscribe and Join, because internal readers are not invited to join.
  */
 (function () {
-  var ORG = "https://ahmedkhan-gh.github.io/organization";
+  var ORG = "https://sternbild-org.github.io/organization";
   // Account endpoints: sternbild.org is the organization people join, sternbild.ai the services they buy,
   // with one Sternbild account behind both. Subscribe and Join go to placeholder pages on this site until the live
   // pages at sternbild.ai/pricing and sternbild.org/join exist. Then SUBSCRIBE and JOIN change back to those addresses
