@@ -6,19 +6,19 @@ import { entryId, nameClass, projects, type Project } from "@/lib/projects";
 
 /*
  * The two flows, drawn on the seal's own construction: five rays at 0, 18 and 36 degrees either side of the upright,
- * rising from one point on the horizon. Positions are in the drawing's units (1600 by 1000), so the HTML and the SVG
+ * rising from one point on the horizon. Positions are in the drawing's units (1600 by 760), so the HTML and the SVG
  * share one frame.
  *
- * The logo's five beams continue past its border, from each crown spike's base along its ray from (800, 1051.15),
+ * The logo's five beams continue past its border, from each crown spike's base along its ray from (800, 751.15),
  * widening 0.05 per unit as inside the logo. Each beam is its own drawing, so that each breathes on its own layer as
  * the opening's beams do: the browser fades a finished picture rather than redrawing the glow.
  */
 const beams = [
-  { cycle: "13.2s", phase: "-7.1s", points: "769.1,1011.2 -60.1,-17.8 49.1,-97.2 771.6,1009.4", from: ["696.4", "908.5"], to: ["117.0", "111.2"] },
-  { cycle: "9.6s", phase: "-3.3s", points: "785.3,1010.9 314.7,-224.0 443.0,-265.8 788.1,1009.9", from: ["739.6", "865.4"], to: ["494.5", "111.2"] },
-  { cycle: "11.7s", phase: "-9.2s", points: "798.5,1010.4 732.5,-309.5 867.4,-309.5 801.5,1010.4", from: ["800.0", "829.0"], to: ["800.0", "111.2"] },
-  { cycle: "14s", phase: "-1.4s", points: "811.8,1009.9 1156.9,-265.8 1285.3,-224.0 814.6,1009.9", from: ["860.3", "865.4"], to: ["1105.4", "111.2"] },
-  { cycle: "8.8s", phase: "-4.8s", points: "828.4,1009.4 1550.8,-97.2 1660.0,-17.8 830.8,1011.2", from: ["903.5", "908.5"], to: ["1482.9", "111.2"] },
+  { cycle: "13.2s", phase: "-7.1s", points: "769.1,711.2 -60.1,-317.8 49.1,-397.2 771.6,709.4", from: ["696.4", "608.5"], to: ["117.0", "-188.8"] },
+  { cycle: "9.6s", phase: "-3.3s", points: "785.3,710.9 314.7,-524.0 443.0,-565.8 788.1,709.9", from: ["739.6", "565.4"], to: ["494.5", "-188.8"] },
+  { cycle: "11.7s", phase: "-9.2s", points: "798.5,710.4 732.5,-609.5 867.4,-609.5 801.5,710.4", from: ["800.0", "529.0"], to: ["800.0", "-188.8"] },
+  { cycle: "14s", phase: "-1.4s", points: "811.8,709.9 1156.9,-565.8 1285.3,-524.0 814.6,710.9", from: ["860.3", "565.4"], to: ["1105.4", "-188.8"] },
+  { cycle: "8.8s", phase: "-4.8s", points: "828.4,709.4 1550.8,-397.2 1660.0,-317.8 830.8,711.2", from: ["903.5", "608.5"], to: ["1482.9", "-188.8"] },
 ];
 
 /** One place on the drawing: an app with its kicker, name, role and mark, at (x, y) in percent of the drawing. Each
@@ -63,11 +63,11 @@ export function Chart() {
     <section className="chart" aria-label="Sternbild applications">
       <div className="sky" role="group" aria-label="Applications">
         {beams.map((beam, i) => (
-          <svg key={i} className="beam" viewBox="0 0 1600 1000" aria-hidden="true" style={{ "--beam-cycle": beam.cycle, "--beam-phase": beam.phase } as CSSProperties}>
+          <svg key={i} className="beam" viewBox="0 0 1600 760" aria-hidden="true" style={{ "--beam-cycle": beam.cycle, "--beam-phase": beam.phase } as CSSProperties}>
             <polygon points={beam.points} fill={`url(#beam${i})`} filter="url(#beam-light)" />
           </svg>
         ))}
-        <svg viewBox="0 0 1600 1000" aria-hidden="true">
+        <svg viewBox="0 0 1600 760" aria-hidden="true">
           <defs>
             {beams.map((beam, i) => (
               <linearGradient key={i} id={`beam${i}`} gradientUnits="userSpaceOnUse" x1={beam.from[0]} y1={beam.from[1]} x2={beam.to[0]} y2={beam.to[1]}>
@@ -82,7 +82,7 @@ export function Chart() {
               <stop offset="1" stopColor="#6a655a" stopOpacity=".55" />
             </linearGradient>
             {/* The beams' light: softened edges, and a faint wider glow of the same light around them. */}
-            <filter id="beam-light" filterUnits="userSpaceOnUse" x="-60" y="-160" width="1720" height="1240" colorInterpolationFilters="sRGB">
+            <filter id="beam-light" filterUnits="userSpaceOnUse" x="-60" y="-460" width="1720" height="1240" colorInterpolationFilters="sRGB">
               <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="soft" />
               <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="wide" />
               <feComponentTransfer in="wide" result="glow">
@@ -107,36 +107,36 @@ export function Chart() {
               <path className="flow-head" d="M0 0.5 L12 6 L0 11.5 Z" />
             </marker>
           </defs>
-          {/* The horizon (dimming a little to either side), and two rings about the point for the apps: the apps
-              you learn in, then the apps you work in. On the upright, Atlas sits on the first ring and Sundial on the
-              second. Atlas's label sits above its mark on the first ring, clear of the seal. The second ring's radius
-              of 800 spans the drawing, matching the app grid's visual width below. */}
+          {/* The horizon (dimming a little to either side), and two arcs about the point for the apps: the apps
+              you learn in, then the apps you work in. On the upright, Atlas sits on the first arc and Sundial on the
+              second. Atlas's label sits above its mark on the first arc, clear of the seal. The second arc's horizontal
+              radius of 800 spans the drawing, matching the app grid's visual width below. */}
           <g className="construction">
-            <line x1="-400" y1="940" x2="2000" y2="940" stroke="url(#horizon)" />
-            <path d="M 480 940 A 320 320 0 0 1 1120 940" strokeOpacity="1" />
-            <path d="M 0 940 A 800 800 0 0 1 1600 940" strokeOpacity=".86" />
+            <line x1="-400" y1="640" x2="2000" y2="640" stroke="url(#horizon)" />
+            <path d="M 480 640 A 320 260 0 0 1 1120 640" strokeOpacity="1" />
+            <path d="M 0 640 A 800 560 0 0 1 1600 640" strokeOpacity=".86" />
           </g>
           {/* The logo centred on the horizon: its rays' meeting point, (512, 851.1) in the logo file's 1024 units, is
               the beams' origin, so its crown spikes and stars lie along the five beams. At .328 it sits below the two
               lower apps. */}
-          <image className="seal-glow" href={asset("sternbild-logo.svg")} x="632.2" y="772.25" width="335.5" height="335.5" filter="url(#seal-glow)" />
+          <image className="seal-glow" href={asset("sternbild-logo.svg")} x="632.2" y="472.25" width="335.5" height="335.5" filter="url(#seal-glow)" />
           {/* The glow above is soft by nature; the seal itself is drawn again on top from the filter-free copy, so it stays crisp. */}
-          <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="632.2" y="772.25" width="335.5" height="335.5" />
+          <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="632.2" y="472.25" width="335.5" height="335.5" />
         </svg>
 
         {/* The upright runs from reading to writing: Atlas, where you read, on the first ring, and Sundial, where
             you write, on the second. */}
-        <ChartNode project={projects.atlas} step="App" className="south above" x="50.000%" y="62.000%" />
-        <ChartNode project={projects.sundial} step="App" className="south" x="50.000%" y="14.000%" />
+        <ChartNode project={projects.atlas} step="App" className="south above" x="50.000%" y="50.000%" />
+        <ChartNode project={projects.sundial} step="App" className="east outer" x="50.000%" y="10.526%" />
 
         <div className="group">
-          <ChartNode project={projects.alidade} step="App" className="west learn" x="35.188%" y="72.497%" />
-          <ChartNode project={projects.astrolabe} step="App" className="west work" x="20.611%" y="29.279%" />
+          <ChartNode project={projects.alidade} step="App" className="west learn" x="35.188%" y="61.221%" />
+          <ChartNode project={projects.astrolabe} step="App" className="west work" x="20.611%" y="24.605%" />
         </div>
 
         <div className="group">
-          <ChartNode project={projects.compass} step="App" className="east learn" x="64.812%" y="72.497%" />
-          <ChartNode project={projects.caliper} step="App" className="east work" x="79.389%" y="29.279%" />
+          <ChartNode project={projects.compass} step="App" className="east learn" x="64.812%" y="61.221%" />
+          <ChartNode project={projects.caliper} step="App" className="east work" x="79.389%" y="24.605%" />
         </div>
       </div>
       <div className="title-block">
