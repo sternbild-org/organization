@@ -44,13 +44,13 @@ img { display: block; max-width: 100%; height: auto; }
 /* The two app flows, drawn on the seal's own construction: five rays at 0, 18 and 36 degrees either side of the
    upright, rising from one point on the horizon. The apps you learn in sit on the inner arc, and the apps you work in
    sit on the second. */
-.chart { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #1b1a17 0%, var(--deep) 62%); }
+.chart { --max: 816px; position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #1b1a17 0%, var(--deep) 62%); }
 /* The sky and the app directory share one content width. The outer arc spans that width, and the bottom margin leaves
-   room for the logo's lower half, which hangs 47.8 of the drawing's 760 units below the sky. */
-.sky { position: relative; width: min(calc(100% - 56px), calc(var(--max) - 56px)); min-width: 0; aspect-ratio: 1600 / 760; container-type: inline-size;
-       margin: 0 auto calc(min(calc(100% - 56px), calc(var(--max) - 56px)) * .0298); }
+   room for the logo's lower half, which hangs 107.8 of the drawing's 1000 units below the sky. */
+.sky { position: relative; width: min(calc(100% - 56px), calc(var(--max) - 56px)); min-width: 0; aspect-ratio: 16 / 10; container-type: inline-size;
+       margin: 0 auto calc(min(calc(100% - 56px), calc(var(--max) - 56px)) * .0674); }
 /* The name under the logo, and the mission under the name. */
-.title-block { position: relative; text-align: center; padding: 0 18px 54px; }
+.title-block { position: relative; text-align: center; padding: 10px 18px 54px; }
 .title-block h1 { position: relative; display: inline-block; margin: 0 0 -0.6px; line-height: 0; }
 .title-block .title-ink { position: relative; height: clamp(28.6px, 4.01vw, 60.1px); width: auto; }
 .title-block .title-glow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
@@ -59,7 +59,7 @@ img { display: block; max-width: 100%; height: auto; }
 .title-row .flank { font: clamp(16px, 1.4vw, 20px)/1 var(--text); letter-spacing: .12em; color: var(--bronze); }
 .title-row .flank:first-child { justify-self: end; }
 .title-row .flank:last-child { justify-self: start; }
-.mission { margin: 8px auto 0; color: #fff; font-size: clamp(17px, 1.6vw, 21px); white-space: nowrap; }
+.mission { margin: 20px auto 0; color: #fff; font-size: clamp(17px, 1.6vw, 21px); white-space: nowrap; }
 .sky > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; }
 .sky > svg.beam { will-change: opacity; animation: sky-breathe var(--beam-cycle) ease-in-out var(--beam-phase) infinite; }
 @keyframes sky-breathe { 0%, 100% { opacity: .58; } 50% { opacity: 1; } }
@@ -69,14 +69,14 @@ img { display: block; max-width: 100%; height: auto; }
 .flow-line { stroke: var(--bronze); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .flow-head { fill: var(--bronze); }
 .group { display: contents; }
-.node { position: absolute; left: var(--x); top: var(--y); width: 7.5%; transform: translate(-50%, -50%); }
+.node { position: absolute; left: var(--x); top: var(--y); width: clamp(64px, 7.5%, 84px); transform: translate(-50%, -50%); }
 .node img { width: 100%; height: auto; transition: transform .3s cubic-bezier(.2, .65, .3, 1); }
 .node:hover img, .node:focus-visible img { transform: translateY(-.4cqw); }
 .node .text { position: absolute; top: 50%; transform: translateY(-50%); width: 18cqw; display: flex; flex-direction: column; gap: .6cqw; }
 .node.west .text { right: calc(100% + 1.5cqw); text-align: right; align-items: flex-end; }
 .node.east .text { left: calc(100% + 1.5cqw); }
 .node .step { display: block; font: clamp(10px, .85cqw, 13px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
-.node .name { font: 2.3cqw/1 var(--display); letter-spacing: .22em; text-transform: uppercase; transition: color .15s; }
+.node .name { font: clamp(20px, 2.3cqw, 26px)/1 var(--display); letter-spacing: .22em; text-transform: uppercase; transition: color .15s; }
 .node .url { font: clamp(11px, 1.2cqw, 15px)/1 var(--text); letter-spacing: .08em; color: var(--bronze); }
 .node .role { font-size: clamp(14px, 1.35cqw, 20px); line-height: 1.35; color: var(--faint); }
 .node:hover .name, .node:focus-visible .name { color: var(--bronze-hover); }
@@ -94,9 +94,9 @@ img { display: block; max-width: 100%; height: auto; }
 .note.west { right: 68.70%; text-align: right; }
 .note.east { left: 68.70%; }
 
-/* When the drawing is wider than 820px each app has its full label, including its domain and role. At 820px or less
+/* When the drawing is wider than 700px each app has its full label, including its domain and role. At 700px or less
    the drawing keeps the names alone so the central labels remain clear of the seal. */
-@container (max-width: 820px) {
+@container (max-width: 700px) {
   .sky .node .step, .sky .node .url, .sky .node .role { display: none; }
 }
 /* In the phone layout the labels have no room beside their marks, so the drawing shows the marks alone and the list
@@ -104,13 +104,12 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 703px) {
   .sky .node .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .sky .node .step, .sky .node .url, .sky .node .role { display: block; }
-  .sky .node { width: 11.5%; }
-  .sky .node.outer { width: 9.75%; }
+  .sky .node { width: 12%; }
   .sky .node.core { width: 14%; }
 }
 /* On phones the sky matches the app directory's content width, up to the directory's 600px maximum. */
 @media (max-width: 703px) {
-  .sky { width: min(calc(100% - 40px), 600px); margin-left: auto; margin-bottom: calc(min(calc(100% - 40px), 600px) * .0298); }
+  .sky { width: min(calc(100% - 40px), 600px); margin-left: auto; margin-bottom: calc(min(calc(100% - 40px), 600px) * .0674); }
 }
 /* On a phone the wordmark runs the width of the screen, the mission is fitted under it as on a wide screen, and the
    two domains sit on a line of their own beneath. */
@@ -124,7 +123,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* The index: one ruled row per app. */
-.index { padding: 110px 0 0; background: var(--deep); }
+.index { --max: 816px; padding: 110px 0 0; background: var(--deep); }
 .label { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
 .label::before { content: ""; width: 28px; height: 1px; background: var(--bronze); }
 .eyebrow { font: 13px/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
