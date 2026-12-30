@@ -21,6 +21,23 @@ const beams = [
   { cycle: "8.8s", phase: "-4.8s", points: "1188.4,1129.4 2091.4,-253.9 2227.3,-155.0 1190.8,1131.2", from: ["1263.5", "1028.5"], to: ["1970.4", "55.8"] },
 ];
 
+const researchRings = [
+  { radius: 360, start: 135, end: 45, entries: [projects.polaris, projects.alioth, projects.nebula] },
+  { radius: 620, start: 162, end: 18, entries: [projects.orion, projects.eclipse, projects.quasar, projects.perseus, projects.parallax, projects.comet, projects.omega] },
+  { radius: 900, start: 170, end: 10, entries: [projects.aurora, projects.pulsar, projects.phoenix, projects.mira, projects.eridanus, projects.solstice, projects.equinox, projects.cygnus, projects.enceladus] },
+];
+
+const researchNodes = researchRings.flatMap(({ radius, start, end, entries }) =>
+  entries.map((project, index) => {
+    const angle = (start + (end - start) * index / (entries.length - 1)) * Math.PI / 180;
+    return {
+      project,
+      x: `${((1160 + radius * Math.cos(angle)) / 2320 * 100).toFixed(3)}%`,
+      y: `${((20 + radius * Math.sin(angle)) / 1100 * 100).toFixed(3)}%`,
+    };
+  }),
+);
+
 /** One place on the drawing: a mark with its kicker, name and role, at (x, y) in percent of the drawing. The
  * kicker is "App" for the applications and "Project" for the research projects. Each place links to the project's
  * entry in the lists below, and the entry links on to the project's own site. */
@@ -58,11 +75,11 @@ const fitMission = `
   })();
 `;
 
-/** The first screen: the drawing of the applications and research projects about the logo, then the name. */
+/** The applications about the logo, the name, then the research projects on three inverted rings. */
 export function Chart() {
   return (
-    <section className="chart" aria-label="Atlas then Sundial then Alioth, Alidade then Astrolabe, Compass then Caliper, and the research projects">
-      <div className="sky">
+    <section className="chart" aria-label="Sternbild applications and research projects">
+      <div className="sky" role="group" aria-label="Applications">
         {beams.map((beam, i) => (
           <svg key={i} className="beam" viewBox="0 0 2320 1120" aria-hidden="true" style={{ "--beam-cycle": beam.cycle, "--beam-phase": beam.phase } as CSSProperties}>
             <polygon points={beam.points} fill={`url(#beam${i})`} filter="url(#beam-light)" />
@@ -108,10 +125,9 @@ export function Chart() {
               <path className="flow-head" d="M0 0.5 L12 6 L0 11.5 Z" />
             </marker>
           </defs>
-          {/* The horizon (dimming a little to either side), and two rings about the point for the apps only: the apps
+          {/* The horizon (dimming a little to either side), and two rings about the point for the apps: the apps
               you learn in, then the apps you work in. On the upright, Atlas sits on the first ring and Sundial on the
-              second. The first ring's radius of 320 leaves room for Atlas's label under its mark, clear of the seal.
-              Research projects sit outside both rings, on the beam arms. */}
+              second. The first ring's radius of 320 leaves room for Atlas's label under its mark, clear of the seal. */}
           <g className="construction">
             <line x1="-400" y1="1060" x2="2720" y2="1060" stroke="url(#horizon)" />
             <path d="M 840 1060 A 320 320 0 0 1 1480 1060" strokeOpacity="1" />
@@ -125,31 +141,8 @@ export function Chart() {
           <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="992.2" y="892.25" width="335.5" height="335.5" />
         </svg>
 
-        {/* Research projects sit on invisible arms that continue the seal's beams from (1160, 1171.15): three on each of the
-            18- and 36-degree beams and three on a further arm at 54 degrees, mirrored west and east and all outside the
-            two app rings. Alioth stands alone on the upright. */}
-        <ChartNode project={projects.alioth} className="r south lead" x="50.000%" y="20.536%" />
-        <ChartNode project={projects.eclipse} className="r west" x="40.410%" y="43.428%" />
-        <ChartNode project={projects.perseus} className="r east" x="59.590%" y="43.428%" />
-        <ChartNode project={projects.quasar} className="r west" x="38.012%" y="28.143%" />
-        <ChartNode project={projects.nebula} className="r east" x="61.988%" y="28.143%" />
-        <ChartNode project={projects.omega} className="r west" x="35.748%" y="13.707%" />
-        <ChartNode project={projects.aurora} className="r east" x="64.252%" y="13.707%" />
-        <ChartNode project={projects.polaris} className="r west" x="26.058%" y="36.306%" />
-        <ChartNode project={projects.orion} className="r east" x="73.942%" y="36.306%" />
-        <ChartNode project={projects.pulsar} className="r west" x="21.117%" y="22.221%" />
-        <ChartNode project={projects.phoenix} className="r east" x="78.883%" y="22.221%" />
-        <ChartNode project={projects.mira} className="r west" x="16.684%" y="9.580%" />
-        <ChartNode project={projects.eridanus} className="r east" x="83.316%" y="9.580%" />
-        <ChartNode project={projects.cygnus} className="r west" x="26.287%" y="68.880%" />
-        <ChartNode project={projects.enceladus} className="r east" x="73.713%" y="68.880%" />
-        <ChartNode project={projects.solstice} className="r west" x="19.488%" y="58.646%" />
-        <ChartNode project={projects.equinox} className="r east" x="80.512%" y="58.646%" />
-        <ChartNode project={projects.parallax} className="r west" x="12.688%" y="48.412%" />
-        <ChartNode project={projects.comet} className="r east" x="87.312%" y="48.412%" />
-
-        {/* The upright runs from reading to writing to research: Atlas, where you read, on the first ring; Sundial, where
-            you write, on the second; and Alioth, the frontier of intelligence, beyond them. */}
+        {/* The upright runs from reading to writing: Atlas, where you read, on the first ring, and Sundial, where
+            you write, on the second. */}
         <ChartNode project={projects.atlas} step="App" className="south" x="50.000%" y="66.071%" />
         <ChartNode project={projects.sundial} step="App" className="south" x="50.000%" y="45.536%" />
 
@@ -174,6 +167,19 @@ export function Chart() {
         </div>
         <p className="mission" suppressHydrationWarning>Dedicated to advancing human values in the age of AI</p>
         <InlineScript code={fitMission} />
+      </div>
+      <div className="research-sky" role="group" aria-label="Research projects">
+        <span className="research-arc-label eyebrow">Research</span>
+        <svg viewBox="0 0 2320 1100" aria-hidden="true">
+          <g className="construction">
+            <path d="M 800 20 A 360 360 0 0 0 1520 20" strokeOpacity=".9" />
+            <path d="M 540 20 A 620 620 0 0 0 1780 20" strokeOpacity=".76" />
+            <path d="M 260 20 A 900 900 0 0 0 2060 20" strokeOpacity=".62" />
+          </g>
+        </svg>
+        {researchNodes.map(({ project, x, y }) => (
+          <ChartNode key={project.name} project={project} className={`r research-node${project === projects.alioth ? " lead" : ""}`} x={x} y={y} />
+        ))}
       </div>
     </section>
   );

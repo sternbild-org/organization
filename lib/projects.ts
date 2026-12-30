@@ -81,6 +81,7 @@ const all = {
     role: "Digital Literature Studio",
     mark: "sundial-icon-minerals.svg?v=20261203",
     description: "A quiet studio for drafting beautiful prose, with no AI between you and the page.",
+    href: "https://sundialapp.ai/",
     link: "https://ahmedkhan-gh.github.io/sundial/",
     font: "sundial",
   },

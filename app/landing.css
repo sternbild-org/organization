@@ -37,16 +37,13 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ---- The site ---- */
 /* The header bar is the shared <sternbild-bar> (public/shared/sternbild-bar.js), which carries its own styles. */
-/* The page has two layouts: the desktop layout, and the phone layout at 703px and narrower. 703px is the widest width at
-   which the desktop layout, with the chart's names, clips: the blog address projectbetelgeuse.blog in the research list
-   runs past its column (remeasured on 2026-12-01 when the research projects gained their blog addresses). It was measured in Chrome at a height of 900px with the phone rules switched
-   off, in 1px steps from 1200px down to 320px. The names, the header, the title row, the mission and the lists clip
-   nowhere above it. Every phone rule below uses this one width, and so does the header bar. */
+/* The page has two layouts: the desktop layout, and the phone layout at 703px and narrower. On phones the drawings
+   show their marks alone, and the directories below supply the full names and descriptions. Every phone rule below
+   uses this one width, and so does the header bar. */
 
-/* The two flows, drawn on the seal's own construction: five rays at 0, 18 and 36 degrees either side of the
-   upright, rising from one point on the horizon. The apps you learn in sit on the inner arc, the apps you work in
-   on the second, and the research projects span rings 2, 3 and 4. Positions are in the drawing's units (2320 by 1120),
-   so the HTML and the SVG share one frame. */
+/* The two app flows, drawn on the seal's own construction: five rays at 0, 18 and 36 degrees either side of the
+   upright, rising from one point on the horizon. The apps you learn in sit on the inner arc, and the apps you work in
+   sit on the second. Three inverted rings below the title hold the research projects. */
 .chart { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #1b1a17 0%, var(--deep) 62%); }
 /* The logo is centred on the horizon, so its lower half (107.8 of the drawing's 1120 units) hangs below the sky:
    the sky is sized to leave room for that overhang and the name on the first screen, and keeps it as space below. */
@@ -78,9 +75,6 @@ img { display: block; max-width: 100%; height: auto; }
 .node .text { position: absolute; top: 50%; transform: translateY(-50%); width: 11.72cqw; display: flex; flex-direction: column; gap: .35cqw; }
 .node.west .text { right: calc(100% + 1.03cqw); text-align: right; align-items: flex-end; }
 .node.east .text { left: calc(100% + 1.03cqw); }
-/* The two research marks on the second ring carry up to four lines (kicker, name, blog address, role) just above the Astrolabe and
-   Caliper labels, so their text grows upward from the mark's middle instead of centring on it. */
-.node.rise .text { top: auto; bottom: 50%; transform: none; }
 .node .step { display: block; font: clamp(9px, .50cqw, 12px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
 .node .name { font: 1.17cqw/1 var(--display); letter-spacing: .22em; text-transform: uppercase; transition: color .15s; }
 .node .url { font: clamp(10px, .57cqw, 13px)/1 var(--text); letter-spacing: .08em; color: var(--bronze); }
@@ -100,10 +94,19 @@ img { display: block; max-width: 100%; height: auto; }
 .node.core .role { font-size: clamp(13px, .90cqw, 19px); }
 .node.core .step { display: block; font: clamp(9px, .50cqw, 12px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
 .node.south .text { top: calc(100% + .83cqw); left: 50%; transform: translateX(-50%); width: 16.55cqw; text-align: center; align-items: center; }
-.node.r.south .text { top: calc(100% + .41cqw); width: max-content; }
 .note, .node .text { text-shadow: 0 0 2px #161512, 0 0 4px #161512, 0 0 7px #161512, 0 0 10px #161512; }
 .note.west { right: 68.70%; text-align: right; }
 .note.east { left: 68.70%; }
+
+/* Three lower semicircles mirror the app rings. Each research name sits beneath its mark, and the full role and
+   description remain in the research directory below. */
+.research-sky { position: relative; width: min(100%, 1440px); aspect-ratio: 2320 / 1100; margin: 0 auto; container-type: inline-size; }
+.research-sky > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.research-arc-label { position: absolute; z-index: 1; top: 0; left: 50%; transform: translate(-50%, -50%); }
+.research-sky .node .text { top: calc(100% + .5cqw); left: 50%; transform: translateX(-50%); width: max-content; text-align: center; align-items: center; }
+.research-sky .node .step, .research-sky .node .url, .research-sky .node .role { display: none; }
+.research-sky .node .name { font-size: clamp(9px, 1.17cqw, 18px); }
+.research-sky .node.lead .name { font-size: clamp(10px, 1.45cqw, 22px); }
 
 /* The labels come in two forms by the sky's own width. When the drawing is wider than 1160px (the same pixel-per-unit
    scale as 800px in the 1600-unit frame) each mark has its full label. At 1160px or less, including 820px and down to
@@ -111,18 +114,18 @@ img { display: block; max-width: 100%; height: auto; }
 @container (max-width: 1160px) {
   .sky .node .step, .sky .node .url, .sky .node .role { display: none; }
 }
-/* In the phone layout the labels have no room beside their marks, so the drawing shows the marks alone, a little
+/* In the phone layout the labels have no room beside their marks, so both drawings show the marks alone, a little
    larger, and the lists below name them. The labels stay in the page for screen readers, because the marks carry no
    alt text. */
 @media (max-width: 703px) {
-  .sky .node .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .sky .node .step, .sky .node .url, .sky .node .role { display: block; }
+  .sky .node .text, .research-sky .node .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sky .node .step, .sky .node .url, .sky .node .role, .research-sky .node .step, .research-sky .node .url, .research-sky .node .role { display: block; }
   .sky .node { width: 7.2%; }
-  .sky .node.r { width: 5.8%; }
-  .sky .node.r.lead, .sky .node.core { width: 8.3%; }
+  .sky .node.core { width: 8.3%; }
+  .research-sky .node { width: 5.8%; }
+  .research-sky .node.lead { width: 8.3%; }
 }
-/* The phone layout fits the full drawing inside the screen, up to 750px, so all 25 marks including Mira and Eridanus
-   on the lower outer flanks of ring 4 stay inside the viewport. The sky stays centred. */
+/* The phone layout fits the full app drawing inside the screen, up to 750px. The sky stays centred. */
 @media (max-width: 703px) {
   .sky { width: min(100%, 750px); margin-left: auto; }
 }
