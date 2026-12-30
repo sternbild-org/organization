@@ -69,16 +69,16 @@ img { display: block; max-width: 100%; height: auto; }
 .flow-line { stroke: var(--bronze); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .flow-head { fill: var(--bronze); }
 .group { display: contents; }
-.node { position: absolute; left: var(--x); top: var(--y); width: 5.25%; transform: translate(-50%, -50%); }
+.node { position: absolute; left: var(--x); top: var(--y); width: 7.5%; transform: translate(-50%, -50%); }
 .node img { width: 100%; height: auto; transition: transform .3s cubic-bezier(.2, .65, .3, 1); }
 .node:hover img, .node:focus-visible img { transform: translateY(-.4cqw); }
-.node .text { position: absolute; top: 50%; transform: translateY(-50%); width: 17cqw; display: flex; flex-direction: column; gap: .5cqw; }
+.node .text { position: absolute; top: 50%; transform: translateY(-50%); width: 18cqw; display: flex; flex-direction: column; gap: .6cqw; }
 .node.west .text { right: calc(100% + 1.5cqw); text-align: right; align-items: flex-end; }
 .node.east .text { left: calc(100% + 1.5cqw); }
-.node .step { display: block; font: clamp(9px, .72cqw, 12px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
-.node .name { font: 1.7cqw/1 var(--display); letter-spacing: .22em; text-transform: uppercase; transition: color .15s; }
-.node .url { font: clamp(10px, .82cqw, 13px)/1 var(--text); letter-spacing: .08em; color: var(--bronze); }
-.node .role { font-size: clamp(12px, 1.12cqw, 17px); line-height: 1.35; color: var(--faint); }
+.node .step { display: block; font: clamp(10px, .85cqw, 13px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
+.node .name { font: 2.3cqw/1 var(--display); letter-spacing: .22em; text-transform: uppercase; transition: color .15s; }
+.node .url { font: clamp(11px, 1.2cqw, 15px)/1 var(--text); letter-spacing: .08em; color: var(--bronze); }
+.node .role { font-size: clamp(14px, 1.35cqw, 20px); line-height: 1.35; color: var(--faint); }
 .node:hover .name, .node:focus-visible .name { color: var(--bronze-hover); }
 .node:focus-visible { outline: none; }
 .node:focus-visible img { outline: 1px solid var(--bronze); outline-offset: .6cqw; }
@@ -88,7 +88,7 @@ img { display: block; max-width: 100%; height: auto; }
 .node.core .name { font-size: 2.4cqw; }
 .node.core .role { font-size: clamp(13px, 1.3cqw, 19px); }
 .node.core .step { display: block; font: clamp(9px, .72cqw, 12px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
-.node.south .text { top: calc(100% + 1.2cqw); left: 50%; transform: translateX(-50%); width: 24cqw; text-align: center; align-items: center; }
+.node.south .text { top: calc(100% + 1.2cqw); left: 50%; transform: translateX(-50%); width: 26cqw; text-align: center; align-items: center; }
 .node.south.above .text { top: auto; bottom: calc(100% + 1.2cqw); }
 .note, .node .text { text-shadow: 0 0 2px #161512, 0 0 4px #161512, 0 0 7px #161512, 0 0 10px #161512; }
 .note.west { right: 68.70%; text-align: right; }
@@ -104,8 +104,8 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 703px) {
   .sky .node .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .sky .node .step, .sky .node .url, .sky .node .role { display: block; }
-  .sky .node { width: 9.75%; }
-  .sky .node.core { width: 11.2%; }
+  .sky .node { width: 12%; }
+  .sky .node.core { width: 14%; }
 }
 /* On phones the sky matches the app directory's content width, up to the directory's 600px maximum. */
 @media (max-width: 703px) {
