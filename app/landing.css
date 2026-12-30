@@ -45,11 +45,11 @@ img { display: block; max-width: 100%; height: auto; }
    upright, rising from one point on the horizon. The apps you learn in sit on the inner arc, and the apps you work in
    sit on the second. */
 .chart { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #1b1a17 0%, var(--deep) 62%); }
-/* The logo is centred on the horizon, so its lower half (107.8 of the drawing's 1000 units) hangs below the sky:
-   the sky is sized to leave room for that overhang and the name on the first screen, and keeps it as space below. */
-.sky { position: relative; width: min(100%, max(840px, calc((100svh - 64px - 178px) * 1.6 / 1.108))); min-width: 0; aspect-ratio: 16 / 10; container-type: inline-size;
-       margin: 0 auto calc(max(840px, min(100%, calc((100svh - 64px - 178px) * 1.6 / 1.108))) * .0674); }
-/* The name under the logo, and the mission under the name; the sky above is sized to leave them room on the first screen. */
+/* The sky and the app directory share one content width. The outer arc spans that width, and the bottom margin leaves
+   room for the logo's lower half, which hangs 107.8 of the drawing's 1000 units below the sky. */
+.sky { position: relative; width: min(calc(100% - 56px), calc(var(--max) - 56px)); min-width: 0; aspect-ratio: 16 / 10; container-type: inline-size;
+       margin: 0 auto calc(min(calc(100% - 56px), calc(var(--max) - 56px)) * .0674); }
+/* The name under the logo, and the mission under the name. */
 .title-block { position: relative; text-align: center; padding: 10px 18px 54px; }
 .title-block h1 { position: relative; display: inline-block; margin: 0 0 -0.6px; line-height: 0; }
 .title-block .title-ink { position: relative; height: clamp(28.6px, 4.01vw, 60.1px); width: auto; }
@@ -89,6 +89,7 @@ img { display: block; max-width: 100%; height: auto; }
 .node.core .role { font-size: clamp(13px, 1.3cqw, 19px); }
 .node.core .step { display: block; font: clamp(9px, .72cqw, 12px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
 .node.south .text { top: calc(100% + 1.2cqw); left: 50%; transform: translateX(-50%); width: 24cqw; text-align: center; align-items: center; }
+.node.south.above .text { top: auto; bottom: calc(100% + 1.2cqw); }
 .note, .node .text { text-shadow: 0 0 2px #161512, 0 0 4px #161512, 0 0 7px #161512, 0 0 10px #161512; }
 .note.west { right: 68.70%; text-align: right; }
 .note.east { left: 68.70%; }
@@ -106,14 +107,9 @@ img { display: block; max-width: 100%; height: auto; }
   .sky .node { width: 9.75%; }
   .sky .node.core { width: 11.2%; }
 }
-/* The phone layout shows the drawing a quarter wider than the screen, up to 750px: the outer marks still sit inside it,
-   and only the horizon and the outer ring run off the sides. The sky stays centred. */
+/* On phones the sky matches the app directory's content width, up to the directory's 600px maximum. */
 @media (max-width: 703px) {
-  .sky { width: min(125%, 750px); margin-left: calc(50% - min(62.5%, 375px)); }
-}
-/* On a short screen, such as a phone on its side, the sky keeps a size where the marks read, and the name follows below. */
-@media (max-width: 703px) and (max-height: 560px) {
-  .sky { width: min(100%, 520px); margin-left: auto; }
+  .sky { width: min(calc(100% - 40px), 600px); margin-left: auto; margin-bottom: calc(min(calc(100% - 40px), 600px) * .0674); }
 }
 /* On a phone the wordmark runs the width of the screen, the mission is fitted under it as on a wide screen, and the
    two domains sit on a line of their own beneath. */
