@@ -5,13 +5,13 @@ import { page } from "@/lib/site";
  * and the organization pages load it from their own build. The link inside the tag is the fallback for a page without
  * JavaScript.
  */
-export function Masthead() {
+export function Masthead({ showResearch = true }: { showResearch?: boolean }) {
   return (
     <>
       {/* The script is synchronous on purpose: the bar must exist when the page first paints, or the page below shifts. */}
       {/* eslint-disable-next-line @next/next/no-sync-scripts */}
       <script src={page("/shared/sternbild-bar.js")} />
-      <sternbild-bar sticky="">
+      <sternbild-bar sticky="" hide-research={showResearch ? undefined : ""}>
         <a href={page("/#top")}>Sternbild</a>
       </sternbild-bar>
     </>

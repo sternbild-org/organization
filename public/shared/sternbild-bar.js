@@ -9,6 +9,7 @@
  *   main     The organization site's header: 64 px tall, with the 29 px lockup 48 px from the left edge and the right side inset 48 px too, with Apps, Research, Careers, Assets, Newsletter, Sign In, Subscribe and Join Org.
  *            At 899 px and narrower it hides the text links and keeps Sign In, Subscribe and Join Org, because the full
  *            row needs about 850 px. At 649 px and narrower it shows only the lockup and Join Org. The organization site uses it with "sticky".
+ *            The optional "hide-research" attribute removes the Research link on an apps-only page.
  *   product  The bar above a product site's own header, with Sign In, Subscribe and Join Org. It is 52 px tall with a 1 px
  *            rule. Both sides are inset 48 px, 16 px inside the product header's 32 px sides, so the parent brand
  *            reads as slightly inside its product on the left and the right. At 760 px and narrower the buttons are smaller, and at 460 px and narrower the lockup has a row
@@ -191,6 +192,7 @@
       if (this.shadowRoot) return;
       var product = this.getAttribute("variant") === "product";
       var internal = this.getAttribute("audience") === "internal";
+      var hideResearch = this.hasAttribute("hide-research");
       var root = this.attachShadow({ mode: "open" });
       var style = el("style");
       style.textContent = COMMON + "\n" + (product ? PRODUCT : MAIN);
@@ -210,6 +212,7 @@
       } else {
         var nav = el("nav", { "aria-label": "Sternbild" });
         LINKS.forEach(function (item) {
+          if (hideResearch && item.text === "Research") return;
           var a = el("a", { href: item.href }, item.text);
           if (item.href === here()) a.setAttribute("aria-current", "page");
           nav.appendChild(a);

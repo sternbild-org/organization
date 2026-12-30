@@ -88,7 +88,6 @@ const all = {
   alioth: {
     name: "Alioth",
     link: page("/research/#alioth"),
-    href: "https://projectalioth.blog/",
     role: "Artificial Intelligence Research",
     mark: "alioth-icon.svg?v=20261201",
     description: "Foundational work on how models learn, what they represent inside, how to align them, and how to run them efficiently.",

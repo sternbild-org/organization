@@ -21,31 +21,13 @@ const beams = [
   { cycle: "8.8s", phase: "-4.8s", points: "1188.4,1129.4 2091.4,-253.9 2227.3,-155.0 1190.8,1131.2", from: ["1263.5", "1028.5"], to: ["1970.4", "55.8"] },
 ];
 
-const researchRings = [
-  { radius: 360, start: 135, end: 45, entries: [projects.polaris, projects.alioth, projects.nebula] },
-  { radius: 620, start: 162, end: 18, entries: [projects.orion, projects.eclipse, projects.quasar, projects.perseus, projects.parallax, projects.comet, projects.omega] },
-  { radius: 900, start: 170, end: 10, entries: [projects.aurora, projects.pulsar, projects.phoenix, projects.mira, projects.eridanus, projects.solstice, projects.equinox, projects.cygnus, projects.enceladus] },
-];
-
-const researchNodes = researchRings.flatMap(({ radius, start, end, entries }) =>
-  entries.map((project, index) => {
-    const angle = (start + (end - start) * index / (entries.length - 1)) * Math.PI / 180;
-    return {
-      project,
-      x: `${((1160 + radius * Math.cos(angle)) / 2320 * 100).toFixed(3)}%`,
-      y: `${((20 + radius * Math.sin(angle)) / 1100 * 100).toFixed(3)}%`,
-    };
-  }),
-);
-
-/** One place on the drawing: a project with its kicker, name, role and optional mark, at (x, y) in percent of the
- * drawing. The kicker is "App" for the applications and "Project" for the research projects. Each place links to the
- * project's entry in the lists below, and the entry links on to the project's own site. */
-function ChartNode({ project, className, x, y, step = "Project", showMark = true }: { project: Project; className: string; x: string; y: string; step?: string; showMark?: boolean }) {
+/** One place on the drawing: an app with its kicker, name, role and mark, at (x, y) in percent of the drawing. Each
+ * place links to the app's entry in the list below, and the entry links on to the app's own site. */
+function ChartNode({ project, className, x, y, step = "App" }: { project: Project; className: string; x: string; y: string; step?: string }) {
   const style = { "--x": x, "--y": y } as CSSProperties;
   return (
     <a className={`node ${className}`} href={`#${entryId(project)}`} style={style}>
-      {showMark && <AssetImage file={web(project.mark)} width="120" height="120" />}
+      <AssetImage file={web(project.mark)} width="120" height="120" />
       <span className="text">
         <span className="step">{step}</span>
         <span className={nameClass(project)}>{project.name}</span>
@@ -75,11 +57,11 @@ const fitMission = `
   })();
 `;
 
-/** The applications and Alioth about the logo, the name, then the research names on three inverted rings. */
+/** The applications about the logo, then the name and mission. */
 export function Chart() {
   return (
-    <section className="chart" aria-label="Sternbild applications and research projects">
-      <div className="sky" role="group" aria-label="Applications and Alioth">
+    <section className="chart" aria-label="Sternbild applications">
+      <div className="sky" role="group" aria-label="Applications">
         {beams.map((beam, i) => (
           <svg key={i} className="beam" viewBox="0 0 2320 1120" aria-hidden="true" style={{ "--beam-cycle": beam.cycle, "--beam-phase": beam.phase } as CSSProperties}>
             <polygon points={beam.points} fill={`url(#beam${i})`} filter="url(#beam-light)" />
@@ -141,9 +123,8 @@ export function Chart() {
           <image className="seal-base" href={asset(web("sternbild-logo.svg"))} x="992.2" y="892.25" width="335.5" height="335.5" />
         </svg>
 
-        {/* The upright runs from reading to writing to research: Atlas, where you read, on the first ring; Sundial, where
-            you write, on the second; and Alioth, the frontier of intelligence, beyond them. */}
-        <ChartNode project={projects.alioth} className="r south lead" x="50.000%" y="20.536%" />
+        {/* The upright runs from reading to writing: Atlas, where you read, on the first ring, and Sundial, where
+            you write, on the second. */}
         <ChartNode project={projects.atlas} step="App" className="south" x="50.000%" y="66.071%" />
         <ChartNode project={projects.sundial} step="App" className="south" x="50.000%" y="45.536%" />
 
@@ -168,19 +149,6 @@ export function Chart() {
         </div>
         <p className="mission" suppressHydrationWarning>Dedicated to advancing human values in the age of AI</p>
         <InlineScript code={fitMission} />
-      </div>
-      <div className="research-sky" role="group" aria-label="Research projects">
-        <span className="research-arc-label eyebrow">Research</span>
-        <svg viewBox="0 0 2320 1100" aria-hidden="true">
-          <g className="construction">
-            <path d="M 800 20 A 360 360 0 0 0 1520 20" strokeOpacity=".9" />
-            <path d="M 540 20 A 620 620 0 0 0 1780 20" strokeOpacity=".76" />
-            <path d="M 260 20 A 900 900 0 0 0 2060 20" strokeOpacity=".62" />
-          </g>
-        </svg>
-        {researchNodes.map(({ project, x, y }) => (
-          <ChartNode key={project.name} project={project} className={`r research-node${project === projects.alioth ? " lead" : ""}`} x={x} y={y} showMark={false} />
-        ))}
       </div>
     </section>
   );

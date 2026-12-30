@@ -3,7 +3,7 @@ import { CopyrightNotice } from "@/components/CopyrightNotice";
 import { applications, entryId, projects, research } from "@/lib/projects";
 import { page } from "@/lib/site";
 
-export function Footer() {
+export function Footer({ showResearch = true }: { showResearch?: boolean }) {
   return (
     <footer>
       <div className="wrap">
@@ -20,10 +20,12 @@ export function Footer() {
                 return <a key={key} href={project.link ?? project.href}>{project.name}</a>;
               })}
             </div>
-            <div className="col-research">
-              <span className="col-h">Research</span>
-              {research.map(key => <a key={key} href={page(`/research/#${entryId(projects[key])}`)}>{projects[key].name}</a>)}
-            </div>
+            {showResearch ? (
+              <div className="col-research">
+                <span className="col-h">Research</span>
+                {research.map(key => <a key={key} href={page(`/research/#${entryId(projects[key])}`)}>{projects[key].name}</a>)}
+              </div>
+            ) : null}
             <div>
               <span className="col-h">Brand</span>
               <a href={page("/assets/")}>Assets</a>
