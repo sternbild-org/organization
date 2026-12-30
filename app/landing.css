@@ -88,8 +88,8 @@ img { display: block; max-width: 100%; height: auto; }
 .node.core .name { font-size: 2.4cqw; }
 .node.core .role { font-size: clamp(13px, 1.3cqw, 19px); }
 .node.core .step { display: block; font: clamp(9px, .72cqw, 12px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
-.node.south .text { top: calc(100% + 1.2cqw); left: 50%; transform: translateX(-50%); width: 26cqw; text-align: center; align-items: center; }
-.node.south.above .text { top: auto; bottom: calc(100% + 1.2cqw); }
+.node.south .text { top: calc(100% + 2px); left: 50%; transform: translateX(-50%); width: 26cqw; text-align: center; align-items: center; }
+.node.south.above .text { top: auto; bottom: calc(100% + 2px); }
 .note, .node .text { text-shadow: 0 0 2px #161512, 0 0 4px #161512, 0 0 7px #161512, 0 0 10px #161512; }
 .note.west { right: 68.70%; text-align: right; }
 .note.east { left: 68.70%; }
