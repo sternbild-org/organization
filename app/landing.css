@@ -75,7 +75,6 @@ img { display: block; max-width: 100%; height: auto; }
 .node .text { position: absolute; top: 50%; transform: translateY(-50%); width: 18cqw; display: flex; flex-direction: column; gap: .6cqw; }
 .node.west .text { right: calc(100% + 1.5cqw); text-align: right; align-items: flex-end; }
 .node.east .text { left: calc(100% + 1.5cqw); }
-.node .step { display: block; font: clamp(10px, .85cqw, 13px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
 .node .name { font: clamp(20px, 2.3cqw, 26px)/1 var(--display); letter-spacing: .22em; text-transform: uppercase; transition: color .15s; }
 .node .url { font: clamp(11px, 1.2cqw, 15px)/1 var(--text); letter-spacing: .08em; color: var(--bronze); }
 .node .role { font-size: clamp(14px, 1.35cqw, 20px); line-height: 1.35; color: var(--faint); }
@@ -87,7 +86,6 @@ img { display: block; max-width: 100%; height: auto; }
 .node.core { width: 6.02%; }
 .node.core .name { font-size: 2.4cqw; }
 .node.core .role { font-size: clamp(13px, 1.3cqw, 19px); }
-.node.core .step { display: block; font: clamp(9px, .72cqw, 12px)/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
 .node.below .text, .node.above .text { right: auto; left: 50%; transform: translateX(-50%); width: 26cqw; text-align: center; align-items: center; }
 .node.below .text { top: calc(100% + 2px); bottom: auto; }
 .node.above .text { top: auto; bottom: calc(100% + 2px); }
@@ -98,13 +96,13 @@ img { display: block; max-width: 100%; height: auto; }
 /* When the drawing is wider than 700px each app has its full label, including its domain and role. At 700px or less
    the drawing keeps the names alone so the central labels remain clear of the seal. */
 @container (max-width: 700px) {
-  .sky .node .step, .sky .node .url, .sky .node .role { display: none; }
+  .sky .node .url, .sky .node .role { display: none; }
 }
 /* In the phone layout the labels have no room beside their marks, so the drawing shows the marks alone and the list
    below names them. */
 @media (max-width: 703px) {
   .sky .node .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .sky .node .step, .sky .node .url, .sky .node .role { display: block; }
+  .sky .node .url, .sky .node .role { display: block; }
   .sky .node { width: 12%; }
   .sky .node.core { width: 14%; }
 }

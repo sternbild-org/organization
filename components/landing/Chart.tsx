@@ -23,13 +23,12 @@ const beams = [
 
 /** One place on the drawing: an app with its kicker, name, role and mark, at (x, y) in percent of the drawing. Each
  * place links to the app's entry in the list below, and the entry links on to the app's own site. */
-function ChartNode({ project, className, labelPosition, x, y, step = "App" }: { project: Project; className?: string; labelPosition: "west" | "east" | "above" | "below"; x: string; y: string; step?: string }) {
+function ChartNode({ project, className, labelPosition, x, y }: { project: Project; className?: string; labelPosition: "west" | "east" | "above" | "below"; x: string; y: string }) {
   const style = { "--x": x, "--y": y } as CSSProperties;
   return (
     <a className={["node", labelPosition, className].filter(Boolean).join(" ")} href={`#${entryId(project)}`} style={style}>
       <AssetImage file={web(project.mark)} width="120" height="120" />
       <span className="text">
-        <span className="step">{step}</span>
         <span className={nameClass(project)}>{project.name}</span>
         {project.href && <span className="url">{new URL(project.href).host}</span>}
         <span className="role">{project.role}</span>
@@ -126,17 +125,17 @@ export function Chart() {
 
         {/* The upright runs from reading to writing: Atlas, where you read, on the first ring, and Sundial, where
             you write, on the second. */}
-        <ChartNode project={projects.atlas} step="App" labelPosition="above" x="50.000%" y="62.000%" />
-        <ChartNode project={projects.sundial} step="App" labelPosition="below" x="50.000%" y="14.000%" />
+        <ChartNode project={projects.atlas} labelPosition="above" x="50.000%" y="62.000%" />
+        <ChartNode project={projects.sundial} labelPosition="below" x="50.000%" y="14.000%" />
 
         <div className="group">
-          <ChartNode project={projects.alidade} step="App" labelPosition="west" className="learn" x="35.188%" y="72.497%" />
-          <ChartNode project={projects.astrolabe} step="App" labelPosition="west" className="work" x="20.611%" y="29.279%" />
+          <ChartNode project={projects.alidade} labelPosition="west" className="learn" x="35.188%" y="72.497%" />
+          <ChartNode project={projects.astrolabe} labelPosition="west" className="work" x="20.611%" y="29.279%" />
         </div>
 
         <div className="group">
-          <ChartNode project={projects.compass} step="App" labelPosition="east" className="learn" x="64.812%" y="72.497%" />
-          <ChartNode project={projects.caliper} step="App" labelPosition="east" className="work" x="79.389%" y="29.279%" />
+          <ChartNode project={projects.compass} labelPosition="east" className="learn" x="64.812%" y="72.497%" />
+          <ChartNode project={projects.caliper} labelPosition="east" className="work" x="79.389%" y="29.279%" />
         </div>
       </div>
       <div className="title-block">
